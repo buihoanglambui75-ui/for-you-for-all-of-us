@@ -285,7 +285,7 @@ body.locked .layer *{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){#plPanel{transition-duration:.01s}.plRow.bday .ico{animation:none}}
 
 /* lời bài hát chạy theo nhạc, ở trên cùng màn hình */
-#lyrics{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top,0px));z-index:28;width:min(92vw,780px);box-sizing:border-box;transform:translateX(-50%);pointer-events:none;text-align:center;font-family:"Noto Serif","Times New Roman",serif;opacity:0;transition:opacity .5s ease}
+#lyrics{position:fixed;left:50%;top:calc(max(10px,env(safe-area-inset-top,0px)) + 24px);z-index:28;width:min(92vw,780px);box-sizing:border-box;transform:translateX(-50%);pointer-events:none;text-align:center;font-family:"Noto Serif","Times New Roman",serif;opacity:0;transition:opacity .5s ease}
 #lyrics.on{opacity:1}
 .lyStage{position:relative;min-height:1.5em;font-size:clamp(17px,3vw,32px);font-weight:700;line-height:1.35;color:#fff7d6;text-shadow:0 2px 10px rgba(5,10,30,.95),0 0 22px rgba(255,214,102,.45)}
 .ly{display:block}
@@ -314,6 +314,44 @@ body.locked .layer *{animation-play-state:paused!important}
 @keyframes star-pulse{0%{transform:scale(.9) rotate(-8deg)}100%{transform:scale(1.14) rotate(10deg)}}
 @keyframes trail-twinkle{0%{opacity:.4;transform:translateY(3px)}100%{opacity:1;transform:translateY(-5px)}}
 
+/* ================= Thư sinh nhật màu hồng (hiện khi bài Happy Birthday được phát) ================= */
+.bdEnv{position:fixed;left:50%;top:50%;z-index:32;width:min(72vw,300px,calc(58vh*1.36));margin:0;padding:0;border:0;background:none;cursor:pointer;transform:translate(-50%,-50%);-webkit-tap-highlight-color:transparent;touch-action:manipulation;filter:drop-shadow(0 10px 16px rgba(60,10,40,.55));animation:bd-pop .8s cubic-bezier(.2,.9,.3,1.25) both}
+.bdEnv:focus-visible{outline:3px solid #ffd166;outline-offset:8px;border-radius:12px}
+.bdEnv .bdFloat{display:block;animation:bd-bob 2.8s ease-in-out .8s infinite alternate}
+.bdEnv svg{display:block;width:100%;height:auto;overflow:visible}
+.bdEnv .bdFlap{transform-origin:150px 78px}
+.bdEnv.opening .bdFlap{animation:bd-flap .6s ease-in-out forwards}
+.bdEnv.opening .bdFloat{animation:none}
+.bdEnv.opening{animation:bd-away .5s ease-in .55s forwards}
+.bdEnv.gone{animation:bd-gone .45s ease-in forwards;pointer-events:none}
+.bdHint{display:block;margin-top:8px;text-align:center;font:700 clamp(13px,3.4vw,16px)/1.2 "Noto Serif","Times New Roman",serif;color:#fff;text-shadow:0 1px 6px rgba(60,10,40,.9)}
+.bdTxt{font-family:'Dancing Script','Brush Script MT',cursive;font-weight:700;font-size:25px;fill:#fff}
+@keyframes bd-pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.15) rotate(-18deg)}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}}
+@keyframes bd-bob{0%{transform:translateY(0) rotate(-2deg)}100%{transform:translateY(-9px) rotate(2deg)}}
+@keyframes bd-flap{0%{transform:scaleY(1)}100%{transform:scaleY(-1)}}
+@keyframes bd-away{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-10%) scale(.85)}}
+@keyframes bd-gone{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(30deg)}}
+#bdModal{position:fixed;inset:0;z-index:39;display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box}
+.bdBack{position:absolute;inset:0;background:rgba(58,10,40,.72);opacity:0;transition:opacity .5s ease}
+#bdModal.show .bdBack{opacity:1}
+.bdCard{position:relative;display:flex;flex-direction:column;width:min(94vw,560px);max-height:min(90vh,760px);max-height:min(90dvh,760px);box-sizing:border-box;padding:0;overflow:hidden;color:#6b1d44;border-radius:16px;background:radial-gradient(circle at 10% 20%,#ffc4dc 0 4px,transparent 5px),radial-gradient(circle at 90% 16%,#fff0a8 0 4px,transparent 5px),radial-gradient(circle at 94% 70%,#bfe6ff 0 4px,transparent 5px),radial-gradient(circle at 7% 78%,#c9f4c4 0 4px,transparent 5px),linear-gradient(160deg,#fff0f6,#ffd9e8 60%,#ffcadf);box-shadow:0 0 0 5px #ffd1e3,0 0 0 8px #ff6fa3,0 24px 60px rgba(0,0,0,.55);opacity:0;transform:translateY(40px) scale(.3);transition:transform .8s cubic-bezier(.2,.85,.25,1.05),opacity .5s ease}
+#bdModal.show .bdCard{opacity:1;transform:none}
+#bdModal.closing .bdCard{opacity:0;transform:translateY(30px) scale(.3);transition:transform .5s ease-in,opacity .45s ease-in}
+#bdModal.closing .bdBack{opacity:0}
+.bdBunting{flex:none;line-height:0}
+.bdBunting svg{display:block;width:100%;height:auto}
+.bdScroll{flex:1;min-height:0;overflow-y:auto;padding:4px 26px 12px;font-family:'Dancing Script','Brush Script MT',cursive;font-weight:600;font-size:clamp(18px,2.4vw,22px);line-height:1.55;-webkit-overflow-scrolling:touch}
+.bdScroll p{margin:0 0 .75em}
+.bdHead{display:block;margin-bottom:.15em;font-weight:700;font-size:1.45em;line-height:1.25;color:#c2185b}
+.bdFoot{flex:none;display:flex;justify-content:center;padding:10px 0 14px}
+.bdClose{font:700 17px/1.2 "Noto Serif","Times New Roman",serif;padding:9px 26px;cursor:pointer;touch-action:manipulation;color:#fff;background:linear-gradient(#ff5c9a,#d81b60);border:2px solid #ffd1e3;border-radius:999px;box-shadow:0 3px 0 #8e0f3f}
+.bdClose:focus-visible{outline:3px solid #ffd166;outline-offset:3px}
+@media (max-height:420px){.bdBunting{display:none}.bdScroll{padding-top:14px}}
+@media (prefers-reduced-motion:reduce){.bdEnv,.bdEnv .bdFloat{animation-duration:.01s;animation-iteration-count:1}.bdEnv.opening,.bdEnv.opening .bdFlap,.bdEnv.gone{animation-duration:.01s;animation-delay:0s}.bdBack,.bdCard,#bdModal.closing .bdCard{transition-duration:.01s}}
+
+/* ================= Credit góc trên bên trái ================= */
+#credit{position:fixed;left:max(12px,env(safe-area-inset-left,0px));top:max(10px,env(safe-area-inset-top,0px));z-index:45;pointer-events:none;user-select:none;font:600 clamp(11px,1.5vw,14px)/1.2 "Noto Serif","Times New Roman",serif;letter-spacing:.02em;color:rgba(255,247,214,.88);text-shadow:0 1px 6px rgba(5,10,30,.95),0 0 10px rgba(5,10,30,.7)}
+
 /* ================= Giảm chuyển động (giữ ở cuối để ghi đè các quy tắc phía trên) ================= */
 @media (prefers-reduced-motion:reduce){
   .left-arm-joint,.left-hand-joint,.right-arm-joint,.head-joint,.tall-hat-joint,
@@ -336,6 +374,7 @@ body.locked .layer *{animation-play-state:paused!important}
 </style>
 </head>
 <body class="locked">
+<div id="credit">Nguoi Thuc Vat</div>
 <svg id="scene" class="layer" xmlns="http://www.w3.org/2000/svg" aria-label="Cây thông giấy với các dải bóng đèn nhiều màu">
   <defs>
     <filter id="shadow-deep" x="-20%" y="-20%" width="140%" height="140%">
@@ -2238,7 +2277,7 @@ window.App = (function () {
 </script>
 
 <button id="elfBtn" type="button" aria-label="Bấm vào chú lùn để nghe hát"></button>
-<div id="elfBubble" role="status" aria-live="polite"><span>Tôi có&nbsp;thể hát cho bạn&nbsp;nghe!</span></div>
+<div id="elfBubble" role="status" aria-live="polite"><span>Bạn có&nbsp;muốn nghe&nbsp;gì đó&nbsp;không?</span></div>
 <div id="curtain" aria-hidden="true"><div class="cp cl"></div><div class="cp cr"></div><div class="cvalance"></div><div class="cwait">Chờ&nbsp;một&nbsp;chút</div></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -2935,7 +2974,7 @@ window.App = (function () {
       '<line x1="-42" y1="10" x2="-12" y2="10" stroke="#fef3c7" stroke-width="1.4" opacity="0.85"/><line x1="-42" y1="16" x2="-12" y2="16" stroke="#fef3c7" stroke-width="1.4" opacity="0.85"/></g>'+
       /* nhãn địa chỉ */
       '<g transform="translate(-108,56)"><rect x="-70" y="-32" width="140" height="64" rx="5" fill="#fffdf7"/><rect x="-65" y="-27" width="130" height="54" rx="3" fill="none" stroke="#2d6a4f" stroke-width="1.4"/>'+
-      '<text x="-54" y="-9" fill="#e63946" font-size="11" font-weight="800" letter-spacing="0.8" font-family="system-ui,sans-serif">TO: SANTA CLAUS</text>'+
+      '<text x="-54" y="-9" fill="#e63946" font-size="11" font-weight="800" letter-spacing="0.8" font-family="system-ui,sans-serif">TO:My Friend </text>'+
       '<line x1="-54" y1="2" x2="52" y2="2" stroke="#cbd5e1" stroke-width="1.4"/>'+
       '<text x="-54" y="17" fill="#2d6a4f" font-size="10" font-weight="700" letter-spacing="1.2" font-family="system-ui,sans-serif">NORTH POLE</text></g>'+
       /* nắp phong bì + dấu sáp vàng (cùng lật lên khi mở thư) */
@@ -3184,6 +3223,96 @@ window.App = (function () {
     return { load, update, clear };
   })();
 
+  /* ---------- Thư sinh nhật màu hồng: hiện giữa màn hình khi bài Happy Birthday được phát ---------- */
+  const birthdayLetter = (function () {
+    /* nội dung thư: mỗi phần tử là một đoạn; đoạn đầu có lời chào in lớn */
+    const HEAD = "Chúc mừng sinh nhật! 🎂🎉";
+    const MESSAGE = [
+      "Mong rằng tuổi mới sẽ mang đến cho bạn thật nhiều niềm vui, hạnh phúc và những điều tốt đẹp nhất. Chúc bạn luôn giữ được nụ cười trên môi, sự lạc quan trong trái tim và niềm tin trên mỗi chặng đường phía trước.",
+      "Hy vọng mọi dự định, ước mơ mà bạn đang ấp ủ đều sẽ từng bước trở thành hiện thực. Mong bạn có đủ mạnh mẽ để vượt qua những khó khăn, đủ kiên trì để theo đuổi điều mình mong muốn và đủ bình yên để trân trọng những điều giản dị trong cuộc sống.",
+      "Cảm ơn vì đã xuất hiện và trở thành một phần đáng quý trong cuộc sống này. Chúc bạn luôn được yêu thương, quan tâm và gặp được những người thật lòng bên cạnh.",
+      "Tuổi mới không chỉ thêm một con số, mà còn là thêm những trải nghiệm, những bài học và những cơ hội tuyệt vời. Hãy cứ sống hết mình, yêu thương bản thân và tự hào về những gì mình đã cố gắng.",
+      "Chúc bạn một ngày sinh nhật thật đáng nhớ, một tuổi mới rực rỡ và cả hành trình phía trước luôn ngập tràn may mắn, thành công và hạnh phúc! ❤️",
+    ];
+    const FLAG_COLORS = ["#ff4d8d", "#ffd166", "#4cc9f0", "#80ed99", "#b388ff", "#ff9e6d", "#ff8fb8"];
+    const CONFETTI = [[18, 52, 4, 0], [286, 48, 3.5, 2], [8, 130, 3, 4], [296, 138, 4, 1], [40, 214, 3.5, 3], [266, 208, 3, 5], [150, 4, 3, 6], [64, 40, 2.5, 4]];
+    let env = null, modal = null, busy = false;
+
+    /* dải cờ treo (đường cong Bézier) */
+    function bunting(width, sag, count) {
+      const P = [[0, 6], [width / 2, 6 + sag * 2], [width, 6]];
+      const at = (t) => [0, 1].map((k) => (1 - t) * (1 - t) * P[0][k] + 2 * (1 - t) * t * P[1][k] + t * t * P[2][k]);
+      let flags = "";
+      for (let i = 1; i <= count; i++) {
+        const t = i / (count + 1), [x, y] = at(t), [x2, y2] = at(t + 0.01);
+        const angle = (Math.atan2(y2 - y, x2 - x) * 180) / Math.PI;
+        flags += `<polygon points="-9,0 9,0 0,19" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${angle.toFixed(1)})" fill="${FLAG_COLORS[i % FLAG_COLORS.length]}"/>`;
+      }
+      return `<svg viewBox="0 0 ${width} ${sag + 32}" aria-hidden="true"><path d="M0 6 Q${width / 2} ${6 + sag * 2} ${width} 6" fill="none" stroke="#c2185b" stroke-width="2"/>${flags}</svg>`;
+    }
+    const envelopeSVG = () =>
+      '<svg viewBox="0 0 300 220" aria-hidden="true">' +
+      '<g transform="translate(0,52) scale(1,.78)">' + bunting(300, 26, 8).replace(/^<svg[^>]*>|<\/svg>$/g, "") + "</g>" +
+      CONFETTI.map(([x, y, r, c]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${FLAG_COLORS[c]}"/>`).join("") +
+      '<rect x="30" y="78" width="240" height="132" rx="10" fill="#ff9ec4"/>' +
+      '<path d="M30 210 L138 138 L30 90 Z" fill="#ffb3d1"/><path d="M270 210 L162 138 L270 90 Z" fill="#ffb3d1"/>' +
+      '<path d="M30 210 L150 150 L270 210 Z" fill="#ffa6cb"/>' +
+      '<text class="bdTxt" x="150" y="198" text-anchor="middle">Happy Birthday!</text>' +
+      '<g class="bdFlap"><path d="M30 78 L150 156 L270 78 Z" fill="#ff6fa3"/><path d="M42 82 L150 150 L258 82" fill="none" stroke="#ffc2dc" stroke-width="2" stroke-dasharray="5 5"/>' +
+      '<path d="M150 176 C118 154 126 128 150 141 C174 128 182 154 150 176 Z" fill="#e91e63"/><ellipse cx="138" cy="144" rx="5" ry="3" fill="#fff" opacity=".6" transform="rotate(-30 138 144)"/></g></svg>';
+
+    function showEnvelope() {
+      if (env || busy) return;
+      env = document.createElement("button");
+      env.type = "button";
+      env.className = "bdEnv";
+      env.setAttribute("aria-label", "Mở thư chúc mừng sinh nhật");
+      env.innerHTML = '<span class="bdFloat">' + envelopeSVG() + '<span class="bdHint">Bấm vào thư nhé 💌</span></span>';
+      env.addEventListener("click", open);
+      document.body.appendChild(env);
+    }
+    function hideEnvelope() {
+      if (!env || busy) return;
+      const e = env;
+      env = null;
+      e.classList.add("gone");
+      setTimeout(() => e.remove(), 500);
+    }
+    function open() {
+      if (busy || !env) return;
+      busy = true;
+      env.classList.add("opening");
+      setTimeout(() => {
+        modal = document.createElement("div");
+        modal.id = "bdModal";
+        modal.setAttribute("role", "dialog");
+        modal.setAttribute("aria-modal", "true");
+        modal.setAttribute("aria-label", "Thư chúc mừng sinh nhật");
+        modal.innerHTML = '<div class="bdBack"></div><div class="bdCard"><div class="bdBunting">' + bunting(560, 14, 14) + '</div><div class="bdScroll"><p><span class="bdHead">' + HEAD + "</span>" + MESSAGE[0] + "</p>" +
+          MESSAGE.slice(1).map((t) => "<p>" + t + "</p>").join("") + '</div><div class="bdFoot"><button type="button" class="bdClose">Đóng thư</button></div></div>';
+        modal.querySelector(".bdBack").addEventListener("click", close);
+        modal.querySelector(".bdClose").addEventListener("click", close);
+        document.body.appendChild(modal);
+        void modal.offsetWidth;
+        modal.classList.add("show");
+        modal.querySelector(".bdClose").focus({ preventScroll: true });
+      }, 700);
+    }
+    function close() {
+      if (!modal || modal.classList.contains("closing")) return;
+      modal.classList.remove("show");
+      modal.classList.add("closing");
+      setTimeout(() => {
+        modal.remove();
+        modal = null;
+        busy = false;
+        hideEnvelope();
+      }, 550);
+    }
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+    return { show: showEnvelope, hide: hideEnvelope, message: [HEAD].concat(MESSAGE).join(" ") };
+  })();
+
   /* ---------- Giao diện ---------- */
   let tracks = TRACKS;
   let panel, list, toggle, playBtn, rows = [], cur = -1, playing = false, audio = null, timer = 0, lyricTimer = 0;
@@ -3263,6 +3392,8 @@ window.App = (function () {
     const t = tracks[i], row = rows[i];
     row.classList.add("active");
     row.querySelector(".err").hidden = true;
+    if (t.birthday) birthdayLetter.show(); /* bài sinh nhật chạy: thư hồng hiện giữa màn hình */
+    else birthdayLetter.hide();
     audio = new Audio(t.src);
     audio.onended = next;
     audio.onerror = () => { row.querySelector(".err").hidden = false; stopCurrent(); setPlaying(false); cur = -1; };
