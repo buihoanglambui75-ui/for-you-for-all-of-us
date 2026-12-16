@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>Cây thông và dải đèn giấy</title>
-<meta name="claude:search" content="Trang web vẽ một cây thông tự nhiên nhiều tầng theo phong cách giấy cắt dán 2D trên nền trời đêm. Các dải bóng đèn nhỏ nhiều màu treo từ mép màn hình nối vào cây, một số quấn vòng quanh thân cây, hai dải khác vắt ngang từ bên này sang bên kia màn hình. Quả cầu giấy trên cây được rải ngẫu nhiên và tự đổi màu.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -298,6 +297,23 @@ body.locked .layer *{animation-play-state:paused!important}
 @media (max-height:420px){.lyNext{display:none}}
 @media (prefers-reduced-motion:reduce){.ly.in,.ly.out{animation-duration:.01s}#lyrics{transition-duration:.01s}}
 
+/* ================= Bầy tiên bay cạnh cây thông ================= */
+.fairy-glide-1{animation:glide-wave-a 3.4s ease-in-out infinite alternate}
+.fairy-glide-2{animation:glide-wave-b 3.8s ease-in-out -.7s infinite alternate}
+.fairy-glide-3{animation:glide-wave-a 3.2s ease-in-out -1.3s infinite alternate}
+.wing-back-flap{transform-origin:-6px -22px;animation:flap-back .72s ease-in-out infinite alternate}
+.wing-front-flap{transform-origin:-4px -20px;animation:flap-front .72s ease-in-out infinite alternate}
+.wand-star-pulse{animation:star-pulse 1.5s ease-in-out infinite alternate}
+.trail-sparkle-1{animation:trail-twinkle 2.4s ease-in-out infinite alternate}
+.trail-sparkle-2{animation:trail-twinkle 2.4s ease-in-out -.8s infinite alternate}
+.trail-sparkle-3{animation:trail-twinkle 2.4s ease-in-out -1.6s infinite alternate}
+@keyframes glide-wave-a{0%{transform:translate(0,5px) rotate(-1.5deg)}100%{transform:translate(6px,-7px) rotate(1.5deg)}}
+@keyframes glide-wave-b{0%{transform:translate(0,-6px) rotate(1.5deg)}100%{transform:translate(-5px,6px) rotate(-1.5deg)}}
+@keyframes flap-back{0%{transform:rotate(-6deg) scaleY(.95)}100%{transform:rotate(10deg) scaleY(1.04)}}
+@keyframes flap-front{0%{transform:rotate(5deg) scaleY(1.03)}100%{transform:rotate(-9deg) scaleY(.94)}}
+@keyframes star-pulse{0%{transform:scale(.9) rotate(-8deg)}100%{transform:scale(1.14) rotate(10deg)}}
+@keyframes trail-twinkle{0%{opacity:.4;transform:translateY(3px)}100%{opacity:1;transform:translateY(-5px)}}
+
 /* ================= Giảm chuyển động (giữ ở cuối để ghi đè các quy tắc phía trên) ================= */
 @media (prefers-reduced-motion:reduce){
   .left-arm-joint,.left-hand-joint,.right-arm-joint,.head-joint,.tall-hat-joint,
@@ -307,7 +323,8 @@ body.locked .layer *{animation-play-state:paused!important}
   .snowman-upper,.twig-left,.twig-right,.scarf-tail,
   .reindeer-head-idle,.reindeer-ear,.reindeer-tail,.collar-bell,
   .elf-hop.hop,.elf-sway-1,.elf-sway-2,.elf-sway-3,.elf-sway-4,.elf-sway-5,.songbook-sway,.violin-bow,.handbell-ring-l,.handbell-ring-r,.tambourine-tap,.note-float-1,.note-float-2,.note-float-3,
-  .snow-hop.hop,.mail-in{animation:none}
+  .snow-hop.hop,.mail-in,
+  .fairy-glide-1,.fairy-glide-2,.fairy-glide-3,.wing-back-flap,.wing-front-flap,.wand-star-pulse,.trail-sparkle-1,.trail-sparkle-2,.trail-sparkle-3{animation:none}
   .cl-overlay,.cl-dialog,.cl-greet{transition:none}
   #santaStage,.sbubble,#flash,#flash.on,#gold.on,#gold.out,#gold .burst,
   .cp,.cvalance,#elfBubble,#snowBubble,.lmBack,.lmEnv,.lmLetter,.lmClose{transition-duration:.01s}
@@ -1598,6 +1615,76 @@ body.locked .layer *{animation-play-state:paused!important}
 <svg class="layer" id="lStrands" aria-hidden="true">
   <g id="strands"></g>
 </svg>
+<!-- Bầy tiên nhỏ bay cạnh cây thông (mẫu nhân vật được nhân bản bằng JS, không dùng <use>) -->
+<svg class="layer" id="lFairy" aria-hidden="true">
+  <defs>
+<g id="fairyTpl">
+          <g class="wing-back-flap">
+            <path d="M -6 -22 C -26 -56, -54 -48, -48 -24 C -44 -10, -22 -14, -6 -18 Z" fill="var(--wing-back, #e8f0eb)"/>
+            <path d="M -6 -16 C -24 -16, -42 -4, -34 10 C -26 18, -12 6, -6 -12 Z" fill="var(--wing-back, #e8f0eb)"/>
+          </g>
+          <g>
+            <path d="M -4 -17 C -16 -12, -26 -6, -32 -1" stroke="#f7c59f" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+            <circle cx="-33" cy="0" r="2.6" fill="#f7c59f"/>
+          </g>
+          <g>
+            <path d="M -4 12 C -12 24, -22 34, -32 42" stroke="#f7c59f" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+            <path d="M -30 40 L -38 45 C -41 47, -39 50, -35 48 L -28 43 Z" fill="var(--outfit-dark, #a61c26)"/>
+            <path d="M 3 13 C 4 24, -2 32, -10 38" stroke="#fbd3b4" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <path d="M -8 36 L -16 42 C -19 44, -17 47, -13 45 L -6 39 Z" fill="var(--outfit-dark, #a61c26)"/>
+          </g>
+          <g>
+            <path d="M -10 -2 L 8 -2 C 14 8, 12 18, 4 20 C -4 16, -12 22, -20 18 C -26 22, -32 16, -36 12 C -26 6, -16 2, -10 -2 Z" fill="var(--outfit-dark, #a61c26)"/>
+            <path d="M -10 -4 L 8 -4 C 13 6, 10 15, 2 17 C -5 13, -12 19, -20 15 C -26 19, -32 14, -35 9 C -24 4, -15 0, -10 -4 Z" fill="var(--outfit, #e63946)"/>
+            <path d="M -9 -5 L 7 -5 C 10 2, 7 8, 0 10 C -6 7, -13 11, -21 7 C -16 2, -12 -2, -9 -5 Z" fill="var(--outfit-light, #f26a76)"/>
+            <path d="M -8 -22 L 7 -22 L 8 -4 L -10 -4 Z" fill="var(--outfit, #e63946)"/>
+            <path d="M -8 -22 Q 1 -15 7 -22 Z" fill="var(--outfit-light, #f26a76)"/>
+            <rect x="-10" y="-6" width="18" height="3.2" rx="1.5" fill="var(--outfit-dark, #a61c26)"/>
+            <path d="M -10 -5 C -18 -3, -24 2, -28 6" stroke="var(--outfit-dark, #a61c26)" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+          </g>
+          <g class="wing-front-flap">
+            <path d="M -4 -20 C -22 -60, -56 -56, -52 -28 C -48 -10, -22 -12, -4 -16 Z" fill="var(--wing-front, #fffdf7)"/>
+            <path d="M -4 -15 C -24 -16, -44 -4, -36 12 C -28 20, -12 8, -4 -11 Z" fill="var(--wing-front, #fffdf7)"/>
+            <path d="M -8 -20 C -24 -36, -38 -40, -46 -32" stroke="#e9c46a" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.85"/>
+            <path d="M -8 -18 C -22 -24, -34 -24, -44 -20" stroke="#e9c46a" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.85"/>
+            <path d="M -8 -14 C -20 -10, -28 -2, -32 6" stroke="#e9c46a" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.85"/>
+          </g>
+          <g transform="translate(2, -39)">
+            <path d="M -10 -10 C -24 -14, -36 -6, -42 6 C -34 6, -28 2, -24 8 C -16 6, -12 0, -8 -4 Z" fill="var(--hair, #8d5524)"/>
+            <circle cx="-12" cy="-12" r="8.5" fill="var(--hair, #8d5524)"/>
+            <circle cx="-7" cy="-9" r="3" fill="#ffb703"/>
+            <path d="M -8 -8 L -18 -2 M -7 -8 L -15 2" stroke="#ffb703" stroke-width="2" stroke-linecap="round"/>
+            <path d="M -14 -4
+                     C -14 -14, -4 -18, 6 -16
+                     C 13 -14, 16 -8, 16 -3
+                     L 18.5 1.5 L 15.5 3.5
+                     C 15 10, 9 16, 0 16
+                     C -9 16, -14 9, -14 -4 Z" fill="#fbd3b4"/>
+            <path d="M -14 -3 C -14 -15, -2 -19, 10 -15 C 4 -12, -2 -10, -5 -3 C -6 3, -9 6, -12 6 C -14 3, -14 0, -14 -3 Z" fill="var(--hair, #8d5524)"/>
+            <polygon points="-7,-1 -17,-5 -9,5" fill="#f7c59f"/>
+            <ellipse cx="9.5" cy="-2" rx="2.3" ry="3" fill="#1e293b"/>
+            <circle cx="10.2" cy="-3.1" r="0.95" fill="#ffffff"/>
+            <path d="M 7.5 -4.5 Q 10 -6 12.5 -4" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+            <circle cx="6.5" cy="4.5" r="3" fill="#f28482" opacity="0.6"/>
+            <path d="M 10.5 7.5 Q 13.5 9.5 15.5 7" stroke="#9b2226" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+            <g transform="translate(1, -16) rotate(12)">
+              <polygon points="-8,2 -9,-5 -3,-2 0,-7 3,-2 9,-5 8,2" fill="#ffb703"/>
+              <circle cx="0" cy="-2" r="1.8" fill="#e63946"/>
+            </g>
+          </g>
+          <g>
+            <path d="M 4 -17 C 14 -14, 24 -18, 30 -24" stroke="#fbd3b4" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+            <circle cx="30.5" cy="-24.5" r="2.8" fill="#fbd3b4"/>
+            <line x1="30" y1="-24" x2="48" y2="-40" stroke="#8d5524" stroke-width="2.4" stroke-linecap="round"/>
+            <g class="wand-star-pulse" transform="translate(50, -42)">
+              <polygon points="0,-9 2.5,-2.5 9,-2.5 3.8,1.5 5.8,8 0,4 -5.8,8 -3.8,1.5 -9,-2.5 -2.5,-2.5" fill="#ffb703"/>
+              <circle cx="0" cy="0" r="2.2" fill="#fffdf7"/>
+            </g>
+          </g>
+        </g>
+  </defs>
+  <g id="fairies"></g>
+</svg>
 <canvas id="snowCv" class="layer" aria-hidden="true"></canvas>
 
 <script>
@@ -1913,6 +2000,46 @@ window.App = (function () {
   }
   requestAnimationFrame(frame);
 
+  /* ---------- Bầy tiên cạnh cây ---------- */
+  /* side: -1 bên trái, 1 bên phải cây; at: độ cao theo toạ độ cây; k: nhịp bay; size: tỉ lệ so với cỡ chuẩn */
+  const FAIRIES = [
+    { side: -1, at: 140, k: 1, size: 1, c: { outfit: "#e63946", "outfit-light": "#f26a76", "outfit-dark": "#a61c26", hair: "#8d5524", "wing-back": "#fde2e4" } },
+    { side: 1, at: 238, k: 2, size: 0.92, c: { outfit: "#2a9d8f", "outfit-light": "#48bfe3", "outfit-dark": "#1b6b62", hair: "#d97706", "wing-back": "#d8f3dc" } },
+    { side: -1, at: 322, k: 3, size: 0.85, c: { outfit: "#e76f51", "outfit-light": "#f4a261", "outfit-dark": "#b84a30", hair: "#5c3514", "wing-back": "#ffe5d9" } },
+  ];
+  const FAIRY_HALF = 58, FAIRY_UP = 60; /* nửa bề rộng và chiều cao phía trên của tiên (đơn vị gốc) */
+
+  function makeFairy(parent, x, y, scale, flip, k, colors) {
+    const outer = el("g", { transform: `translate(${x},${y}) scale(${flip * scale},${scale})` }, parent);
+    const glide = el("g", { class: "fairy-glide-" + k }, outer);
+    /* nhân bản mẫu và thay biến màu CSS bằng màu thật (an toàn cho cả Safari) */
+    const node = $("fairyTpl").cloneNode(true);
+    node.removeAttribute("id");
+    node.querySelectorAll("[fill],[stroke]").forEach((n) => ["fill", "stroke"].forEach((a) => {
+      const m = (n.getAttribute(a) || "").match(/^var\(\s*--([\w-]+)\s*,\s*([^)]+)\)$/);
+      if (m) n.setAttribute(a, colors[m[1]] || (m[1] === "wing-front" ? "#fffdf7" : m[2].trim()));
+    }));
+    glide.appendChild(node);
+    /* bụi tiên lấp lánh phía sau */
+    [[-74, 16, 1], [-92, 32, 2]].forEach(([sx, sy, i]) => {
+      const spark = el("g", { class: "trail-sparkle-" + ((k + i) % 3 + 1) }, el("g", { transform: `translate(${sx},${sy})` }, outer));
+      if (i === 1) el("path", { d: "M0 -6 L1.8 -1.8 L6 0 L1.8 1.8 L0 6 L-1.8 1.8 L-6 0 L-1.8 -1.8Z", fill: "#ffb703" }, spark);
+      else el("circle", { r: 2.8, fill: colors.outfit }, spark);
+    });
+  }
+  /* đặt tiên ở khoảng trời hai bên cây; tiên nào không đủ chỗ (màn hình hẹp) thì bỏ */
+  function placeFairies(W, H, cx, s, ty) {
+    const g = $("fairies");
+    g.innerHTML = "";
+    const base = Math.min((H * 0.145) / 100, s * 0.72);
+    FAIRIES.forEach(({ side, at, k, size, c }) => {
+      const fs = base * size;
+      const x = cx + side * (halfWidthAt(at) * s + 16 * s + FAIRY_HALF * fs), y = ty(at);
+      if (x - FAIRY_HALF * fs < 4 || x + FAIRY_HALF * fs > W - 4 || y - FAIRY_UP * fs < 4) return;
+      makeFairy(g, x, y, fs, -side, k, c); /* tiên quay mặt về phía cây */
+    });
+  }
+
   /* ---------- Dựng cảnh ---------- */
   function build() {
     const W = window.innerWidth, H = window.innerHeight;
@@ -2023,6 +2150,8 @@ window.App = (function () {
 
     /* các vòng đèn quấn phía trước thân cây, xen kẽ nhau, không cắt chéo */
     [[150, 186], [230, 266], [310, 346], [390, 426]].forEach(([a, b], i) => addStrand(edge(a, -1), edge(b, 1), 12 * s, 4 + i, null));
+
+    placeFairies(W, H, cx, s, ty);
 
     glowView = setView(glowCv, W, H);
     snowView = setView(snowCv, W, H);
@@ -2428,6 +2557,7 @@ window.App = (function () {
     opened = true;
     gift.classList.add("open");
     gold.classList.add("on"); /* ánh sáng vàng bùng lên */
+    if (window.startBackgroundMusic) window.startBackgroundMusic(); /* bấm hộp quà là cú chạm của người dùng nên được phép phát nhạc */
     setTimeout(() => {
       intro.style.display = "none"; /* lúc vàng phủ kín: lộ khung cảnh phía sau */
       document.body.classList.remove("locked");
@@ -2547,7 +2677,7 @@ window.App = (function () {
   const origin = { x: 0, y: 0 };
 
   /* Kho 200 lời chúc. Mỗi lần phong bì bay ra, trang bốc ngẫu nhiên 6 lời chúc khác nhau cho 6 lá thư. */
-  const WISHES=[
+  let WISHES=[
     "Chúc bạn một mùa Giáng sinh thật an lành, ấm áp và tràn ngập niềm vui. Mong rằng mọi điều tốt đẹp nhất sẽ đến với bạn, những muộn phiền sẽ tan biến, nụ cười luôn nở trên môi và mỗi ngày đều là một món quà tuyệt vời.",
     "Merry Christmas! Chúc bạn có một mùa Noel thật đáng nhớ bên gia đình và những người thân yêu. Mong bạn luôn mạnh khỏe, hạnh phúc, gặp nhiều may mắn trong cuộc sống và có đủ dũng khí để biến những ước mơ của mình thành hiện thực.",
     "Giáng sinh lại về, mang theo những cơn gió lạnh và không khí ấm áp của tình yêu thương. Chúc bạn luôn vui vẻ, bình an, học tập thật tốt và nhận được thật nhiều điều bất ngờ thú vị trong mùa lễ hội đặc biệt này.",
@@ -2753,6 +2883,9 @@ window.App = (function () {
   /* vị trí đích của 6 phong bì, theo tỉ lệ màn hình */
   const SPOTS = [[0.18, 0.3], [0.33, 0.15], [0.49, 0.27], [0.64, 0.13], [0.79, 0.24], [0.9, 0.4]];
   let letters = [];
+
+  /* thay kho lời chúc (dùng khi đọc được file wishes.docx) */
+  window.setWishes = (list) => { WISHES = list.slice(); };
 
   function pickWishes(n) {
     const pool = WISHES.slice();
@@ -2966,62 +3099,29 @@ window.App = (function () {
     { title: "Jingle Bell Rock", src: "music/jingle-bell-rock.mp3" },
     { title: "Mistletoe", src: "music/mistletoe.mp3" },
   ];
-  const BIRTHDAY = { title: "Happy Birthday (Piano Version)", synth: true, birthday: true };
+  /* ---------- Nhạc nền: bắt đầu khi bấm hộp quà, lặp lại; tạm dừng khi một bài trong playlist đang phát ---------- */
+  const BACKGROUND_SRC = "music/background-music.mp3", BACKGROUND_VOLUME = 0.5;
+  let background = null;
+  window.startBackgroundMusic = () => {
+    if (background) return;
+    background = new Audio(BACKGROUND_SRC);
+    background.loop = true;
+    background.volume = BACKGROUND_VOLUME;
+    background.play().catch(() => {}); /* chưa có file nhạc nền thì không có gì xảy ra, trang vẫn chạy bình thường */
+  };
+  const pauseBackground = (pause) => { if (background) pause ? background.pause() : background.play().catch(() => {}); };
 
-  /* ---------- Happy Birthday bằng piano tổng hợp (giai điệu thuộc phạm vi công cộng) ---------- */
-  const N = { C3: 130.81, F3: 174.61, G3: 196, C4: 261.63, E4: 329.63, F4: 349.23, G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99 };
-  /* [nốt, số phách]; nhịp 3/4, 90 phách/phút */
-  const MELODY = [
-    ["G4", .75], ["G4", .25], ["A4", 1], ["G4", 1], ["C5", 1], ["B4", 2],
-    ["G4", .75], ["G4", .25], ["A4", 1], ["G4", 1], ["D5", 1], ["C5", 2],
-    ["G4", .75], ["G4", .25], ["G5", 1], ["E5", 1], ["C5", 1], ["B4", 1], ["A4", 1],
-    ["F5", .75], ["F5", .25], ["E5", 1], ["C5", 1], ["D5", 1], ["C5", 2],
-  ];
-  const BASS = ["C3", "G3", "G3", "C3", "C3", "F3", "F3", "C3"]; /* mỗi ô nhịp một hợp âm */
-  const BEAT = 60 / 90;
-
-  function pianoNote(ctx, out, freq, at, dur) {
-    const g = ctx.createGain();
-    g.connect(out);
-    g.gain.setValueAtTime(0.0001, at);
-    g.gain.exponentialRampToValueAtTime(0.5, at + 0.01);
-    g.gain.exponentialRampToValueAtTime(0.0001, at + Math.max(dur, 0.4) + 0.9);
-    [[1, 1], [2, 0.35], [3, 0.15], [4, 0.06]].forEach(([mult, amp]) => {
-      const o = ctx.createOscillator(), a = ctx.createGain();
-      o.type = "sine";
-      o.frequency.value = freq * mult;
-      a.gain.value = amp;
-      o.connect(a);
-      a.connect(g);
-      o.start(at);
-      o.stop(at + Math.max(dur, 0.4) + 1);
-    });
-  }
-  function makeSynth() {
-    let ctx = null;
-    const total = MELODY.reduce((s, n) => s + n[1], 0) * BEAT + 1.5;
-    return {
-      duration: total,
-      start() {
-        ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const out = ctx.createGain();
-        out.gain.value = 0.3;
-        out.connect(ctx.destination);
-        let t = ctx.currentTime + 0.15;
-        MELODY.forEach(([n, beats]) => { pianoNote(ctx, out, N[n], t, beats * BEAT); t += beats * BEAT; });
-        BASS.forEach((n, bar) => [0, 1, 2].forEach((b) => pianoNote(ctx, out, N[n] * (b ? 2 : 1), ctx.currentTime + 0.15 + (bar * 3 + b) * BEAT, BEAT)));
-        ctx.resume();
-      },
-      pause() { if (ctx) ctx.suspend(); },
-      resume() { if (ctx) ctx.resume(); },
-      stop() { if (ctx) { ctx.close(); ctx = null; } },
-      time() { return ctx ? Math.max(0, ctx.currentTime - 0.15) : 0; },
-    };
-  }
-
-  /* lời Happy Birthday có sẵn, khớp với tiếng piano (mỗi câu dài 6 phách) */
-  BIRTHDAY.lrcText = [[0, "Happy birthday to you"], [6, "Happy birthday to you"], [12, "Happy birthday, dear friend"], [18, "Happy birthday to you"], [24.5, ""]]
-    .map(([beat, text]) => { const t = beat * BEAT; return "[" + Math.floor(t / 60) + ":" + (t % 60).toFixed(2).padStart(5, "0") + "]" + text; }).join("\n");
+  /* chỉ hiện (ở trên cùng) khi ngày sinh nhập vào trùng hôm nay; lời: music/happy-birthday.lrc */
+  const BIRTHDAY = { title: "Happy Birthday (Piano Version)", src: "music/happy-birthday.mp3", birthday: true };
+  /* lời có sẵn, dùng khi không có file music/happy-birthday.lrc (có file .lrc thì file đó được ưu tiên).
+     Mốc thời gian tính theo nhịp 90 phách/phút, mỗi câu 4 giây; chỉnh số cho khớp bản nhạc của bạn nếu cần. */
+  BIRTHDAY.lrcText = [
+    "[00:00.00]Happy birthday to you",
+    "[00:04.00]Happy birthday to you",
+    "[00:08.00]Happy birthday, dear friend",
+    "[00:12.00]Happy birthday to you",
+    "[00:16.30]",
+  ].join("\n");
 
   /* ---------- Lời bài hát (.lrc) ---------- */
   const lyrics = (function () {
@@ -3056,11 +3156,9 @@ window.App = (function () {
       clear();
       const mine = token;
       const ready = (text) => { if (mine === token) { lines = parse(text); idx = -2; } };
-      if (track.lrcText) ready(track.lrcText);
-      else if (track.src) {
-        /* file .lrc cùng tên với file nhạc, ví dụ music/last-christmas.lrc */
-        fetch(track.src.replace(/\.[^./]+$/, ".lrc")).then((r) => (r.ok ? r.text() : "")).then(ready).catch(() => {});
-      }
+      /* file .lrc cùng tên với file nhạc, ví dụ music/last-christmas.lrc; không có thì dùng lời có sẵn (nếu bài có) */
+      const fallback = () => { if (track.lrcText) ready(track.lrcText); };
+      fetch(track.src.replace(/\.[^./]+$/, ".lrc")).then((r) => (r.ok ? r.text() : "")).then((text) => (text.trim() ? ready(text) : fallback())).catch(fallback);
     }
     function show(i) {
       idx = i;
@@ -3088,7 +3186,7 @@ window.App = (function () {
 
   /* ---------- Giao diện ---------- */
   let tracks = TRACKS;
-  let panel, list, toggle, playBtn, rows = [], cur = -1, playing = false, audio = null, synth = null, timer = 0, lyricTimer = 0;
+  let panel, list, toggle, playBtn, rows = [], cur = -1, playing = false, audio = null, timer = 0, lyricTimer = 0;
 
   function build() {
     tracks = (window.__isBirthday ? [BIRTHDAY] : []).concat(TRACKS); /* bài sinh nhật nằm trên cùng */
@@ -3151,11 +3249,11 @@ window.App = (function () {
     clearInterval(lyricTimer);
     lyrics.clear();
     if (audio) { audio.onended = audio.onerror = null; audio.pause(); audio = null; }
-    if (synth) { synth.stop(); synth = null; }
     rows.forEach((r) => { r.classList.remove("active"); r.querySelector(".bar").style.width = "0"; r.querySelector(".ico").textContent = r.classList.contains("bday") ? "🎂" : "♪"; });
   }
   function setPlaying(on) {
     playing = on;
+    pauseBackground(on); /* bài trong playlist phát thì nhạc nền nghỉ, dừng bài thì nhạc nền tiếp tục */
     playBtn.textContent = on ? "⏸" : "▶";
     if (rows[cur] && !rows[cur].classList.contains("bday")) rows[cur].querySelector(".ico").textContent = on ? "▶" : "⏸";
   }
@@ -3165,23 +3263,13 @@ window.App = (function () {
     const t = tracks[i], row = rows[i];
     row.classList.add("active");
     row.querySelector(".err").hidden = true;
-    if (t.synth) {
-      synth = makeSynth();
-      synth.start();
-      timer = setInterval(() => {
-        const p = synth.time() / synth.duration;
-        row.querySelector(".bar").style.width = Math.min(100, p * 100) + "%";
-        if (p >= 1) next();
-      }, 250);
-    } else {
-      audio = new Audio(t.src);
-      audio.onended = next;
-      audio.onerror = () => { row.querySelector(".err").hidden = false; stopCurrent(); setPlaying(false); cur = -1; };
-      audio.play().catch(() => {});
-      timer = setInterval(() => { if (audio && audio.duration) row.querySelector(".bar").style.width = (audio.currentTime / audio.duration) * 100 + "%"; }, 250);
-    }
+    audio = new Audio(t.src);
+    audio.onended = next;
+    audio.onerror = () => { row.querySelector(".err").hidden = false; stopCurrent(); setPlaying(false); cur = -1; };
+    audio.play().catch(() => {});
+    timer = setInterval(() => { if (audio && audio.duration) row.querySelector(".bar").style.width = (audio.currentTime / audio.duration) * 100 + "%"; }, 250);
     lyrics.load(t);
-    lyricTimer = setInterval(() => lyrics.update(synth ? synth.time() : audio ? audio.currentTime : 0), 100);
+    lyricTimer = setInterval(() => lyrics.update(audio ? audio.currentTime : 0), 100);
     setPlaying(true);
   }
   function next() { play((cur + 1) % tracks.length); }
@@ -3189,7 +3277,6 @@ window.App = (function () {
     if (cur < 0) return play(0);
     const on = !playing;
     if (audio) on ? audio.play() : audio.pause();
-    if (synth) on ? synth.resume() : synth.pause();
     setPlaying(on);
   }
 
@@ -3198,6 +3285,75 @@ window.App = (function () {
     if (!built) { built = true; build(); }
     setOpen(true);
   };
+})();
+</script>
+<script>
+/* Đọc lời chúc từ file Word (.docx): mỗi đoạn văn là một lời chúc.
+   Đặt file wishes.docx cạnh index.html. Không đọc được (hoặc ít hơn 6 lời chúc) thì dùng danh sách có sẵn trong trang. */
+(function () {
+  const DOCX_URL = "wishes.docx";
+  const MIN_WISHES = 6; /* 6 phong bì cần 6 lời chúc khác nhau */
+
+  const u16 = (v, o) => v.getUint16(o, true);
+  const u32 = (v, o) => v.getUint32(o, true);
+
+  /* .docx là file zip: tìm "word/document.xml" trong mục lục rồi giải nén (deflate) */
+  async function readDocumentXml(buffer) {
+    const view = new DataView(buffer), bytes = new Uint8Array(buffer);
+    let eocd = -1;
+    for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+      if (u32(view, i) === 0x06054b50) { eocd = i; break; }
+    }
+    if (eocd < 0) throw new Error("Không phải file zip/docx");
+    const count = u16(view, eocd + 10);
+    let p = u32(view, eocd + 16);
+    for (let n = 0; n < count; n++) {
+      if (u32(view, p) !== 0x02014b50) break;
+      const method = u16(view, p + 10), size = u32(view, p + 20);
+      const nameLen = u16(view, p + 28), extraLen = u16(view, p + 30), commentLen = u16(view, p + 32), local = u32(view, p + 42);
+      const name = new TextDecoder().decode(bytes.subarray(p + 46, p + 46 + nameLen));
+      if (name === "word/document.xml") {
+        const start = local + 30 + u16(view, local + 26) + u16(view, local + 28);
+        const data = bytes.subarray(start, start + size);
+        if (method === 0) return new TextDecoder().decode(data);
+        if (method !== 8) throw new Error("Kiểu nén không hỗ trợ");
+        const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+        return await new Response(stream).text();
+      }
+      p += 46 + nameLen + extraLen + commentLen;
+    }
+    throw new Error("Không tìm thấy nội dung văn bản trong file");
+  }
+
+  /* mỗi <w:p> là một lời chúc; bỏ đoạn trống và số thứ tự/gạch đầu dòng gõ tay ở đầu */
+  function parseWishes(xml) {
+    const W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+    const doc = new DOMParser().parseFromString(xml, "application/xml");
+    const out = [];
+    for (const para of doc.getElementsByTagNameNS(W, "p")) {
+      /* bỏ tiêu đề (đoạn đặt kiểu Title / Heading) */
+      const style = para.getElementsByTagNameNS(W, "pStyle")[0];
+      if (style && /^(title|subtitle|heading)/i.test(style.getAttributeNS(W, "val") || "")) continue;
+      let text = "";
+      for (const node of para.getElementsByTagName("*")) {
+        if (node.namespaceURI !== W) continue;
+        if (node.localName === "t") text += node.textContent;
+        else if (node.localName === "tab" || node.localName === "br") text += " ";
+      }
+      text = text.replace(/\s+/g, " ").trim().replace(/^(?:\d{1,3}\s*[.)\-:]|[-•*–])\s+/, "");
+      if (text) out.push(text);
+    }
+    return out;
+  }
+
+  /* hàm dùng chung: nhận ArrayBuffer của file .docx, trả về mảng lời chúc */
+  window.readWishesFromDocx = async (buffer) => parseWishes(await readDocumentXml(buffer));
+
+  fetch(DOCX_URL)
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+    .then(window.readWishesFromDocx)
+    .then((list) => { if (list.length >= MIN_WISHES && window.setWishes) window.setWishes(list); })
+    .catch(() => {}); /* không có file hoặc mở trực tiếp từ máy: giữ lời chúc có sẵn */
 })();
 </script>
 </body>
