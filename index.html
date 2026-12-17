@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Cây thông và dải đèn giấy</title>
+<title>For you for all of us</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -347,6 +347,17 @@ body.locked .layer *{animation-play-state:paused!important}
 .bdClose{font:700 17px/1.2 "Noto Serif","Times New Roman",serif;padding:9px 26px;cursor:pointer;touch-action:manipulation;color:#fff;background:linear-gradient(#ff5c9a,#d81b60);border:2px solid #ffd1e3;border-radius:999px;box-shadow:0 3px 0 #8e0f3f}
 .bdClose:focus-visible{outline:3px solid #ffd166;outline-offset:3px}
 @media (max-height:420px){.bdBunting{display:none}.bdScroll{padding-top:14px}}
+/* điện thoại xoay ngang: phóng to hai lá thư cho dễ đọc, thư cao hơn màn hình thì cuộn */
+@media (orientation:landscape) and (max-height:520px){
+  .bdCard{width:min(94vw,780px);max-height:94vh;max-height:94dvh}
+  .bdScroll{font-size:clamp(22px,3.3vw,28px);padding-left:30px;padding-right:30px}
+  #letterModal.s3 .lmStage{align-items:flex-start;overflow-y:auto;pointer-events:auto;-webkit-overflow-scrolling:touch}
+  .lmEnv{position:absolute}
+  .lmLetter{position:relative;left:auto;top:auto;flex:none;width:min(92vw,600px);margin:14px auto 24px;transform:scale(.3)}
+  .lmClose{left:auto;right:14px;top:10px;bottom:auto;transform:none;padding:8px 18px;font-size:15px;z-index:2}
+  #letterModal.s3 .lmLetter{transform:none}
+  #letterModal.closing .lmLetter{transform:scale(.3)}
+}
 @media (prefers-reduced-motion:reduce){.bdEnv,.bdEnv .bdFloat{animation-duration:.01s;animation-iteration-count:1}.bdEnv.opening,.bdEnv.opening .bdFlap,.bdEnv.gone{animation-duration:.01s;animation-delay:0s}.bdBack,.bdCard,#bdModal.closing .bdCard{transition-duration:.01s}}
 
 /* ================= Credit góc trên bên trái ================= */
@@ -2205,15 +2216,19 @@ window.App = (function () {
   function placeBarn(H, xL, lowestHill) {
     const sFull = Math.min((xL - 6) / 571, (H * 0.42) / 400);
     const withDeer = sFull * 425 >= 150;
-    const bs = withDeer ? sFull : Math.min(xL / 425, (H * 0.42) / 400);
-    const show = bs * 425 >= 150;
-    $("lBarn").style.display = $("lBarnFx").style.display = show ? "" : "none";
+    let bs = withDeer ? sFull : Math.min(xL / 425, (H * 0.42) / 400);
+    /* màn hình hẹp (điện thoại): không đủ chỗ bên trái cây thì thu nhỏ nhà, đặt sát mép trái, một phần nằm sau cây */
+    const tight = bs * 425 < 150;
+    if (tight) bs = Math.min(Math.max(window.innerWidth * 0.4, 110) / 425, (H * 0.3) / 400);
+    $("lBarn").style.display = $("lBarnFx").style.display = "";
     deerEl.style.display = "none";
-    if (!show) return;
+    /* nhà thu nhỏ trên màn hình hẹp được đưa lên trước cây (nhưng vẫn sau chú lùn, quà, dải đèn) để không bị che mất */
+    ["lBarn", "lBarnFx"].forEach((id) => ($(id).style.zIndex = tight ? 1 : ""));
+    ["lFront", "glowCv", "lStrands", "lFairy", "snowCv"].forEach((id) => ($(id).style.zIndex = tight ? 2 : ""));
     const x0 = withDeer ? Math.max(6, (xL - 571 * bs) / 2) : 0; /* cả nhóm căn giữa vùng trống bên trái */
-    const center = withDeer ? x0 + 213 * bs : Math.max(bs * 213 + 6, xL / 2);
+    const center = withDeer ? x0 + 213 * bs : tight ? bs * 213 + 4 : Math.max(bs * 213 + 6, xL / 2);
     const base = lowestHill(withDeer ? x0 : center - 213 * bs, withDeer ? x0 + 571 * bs : center + 213 * bs, 20);
-    const transform = `translate(${center},${base + 6 * bs}) scale(${bs}) translate(-340,-440)`;
+    const transform = `translate(${center},${base + (tight ? -12 : 6) * bs}) scale(${bs}) translate(-340,-440)`;
     $("barn").setAttribute("transform", transform);
     $("barnFx").setAttribute("transform", transform);
     if (withDeer) {
