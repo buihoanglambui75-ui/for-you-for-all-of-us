@@ -4114,9 +4114,9 @@ window.App = (function () {
 .nm-rays{animation:nm-spin 9s linear infinite}
 @keyframes nm-halo{0%{opacity:.45;transform:scale(.8)}100%{opacity:1;transform:scale(1.2)}}
 @keyframes nm-spin{to{transform:rotate(360deg)}}
-.cm-btn{position:absolute;left:28px;bottom:32px;z-index:3;font:600 clamp(11px,1.7vw,14px)/1 "Noto Serif",serif;color:#ffe9b8;background:#2b1d14;border:1.5px solid #d4a359;border-radius:999px;padding:8px 13px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.4)}
+.cm-btn{position:absolute;left:28px;bottom:32px;z-index:3;font:600 clamp(9px,1.15vw,11.5px)/1 "Noto Serif",serif;color:#ffe9b8;background:#2b1d14;border:1px solid #d4a359;border-radius:999px;padding:5px 9px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 .cm-btn:hover,.cm-btn:focus-visible{background:#3b2818;outline:2px solid #ffd166;outline-offset:2px}
-.cm-cap{position:absolute;left:50%;bottom:32px;transform:translateX(-50%);z-index:2;pointer-events:none;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#3b2616;background:rgba(251,243,222,.94);border:1px solid #c9a14a;border-radius:999px;padding:5px 14px;font:600 clamp(11px,1.6vw,13px)/1.2 "Noto Serif",serif}
+.cm-cap{position:absolute;left:50%;bottom:32px;transform:translateX(-50%);z-index:2;pointer-events:none;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#3b2616;background:rgba(251,243,222,.94);border:1px solid #c9a14a;border-radius:999px;padding:3px 10px;font:600 clamp(9px,1.2vw,11.5px)/1.2 "Noto Serif",serif}
 .cm-panel{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88%,460px);max-height:80%;display:flex;flex-direction:column;box-sizing:border-box;padding:12px;color:#ffe9b8;background:#2b1d14;border:2px solid #d4a359;border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,.6);font-family:"Noto Serif",serif}
 .cm-panel[hidden],.cm-cap[hidden]{display:none}
 .cm-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:15px}
@@ -4186,10 +4186,10 @@ window.App = (function () {
   let setCap = () => {};
   if (cmOn) {
     $("artShell").insertAdjacentHTML("beforeend", `
-<button type="button" class="cm-btn" id="cmBtn">👥 Cây của mọi người</button>
+<button type="button" class="cm-btn" id="cmBtn">Nhiều hơn thế</button>
 <div class="cm-cap" id="cmCap" hidden></div>
-<div class="cm-panel" id="cmPanel" role="dialog" aria-label="Cây của mọi người" hidden>
-  <div class="cm-head"><b>Cây của mọi người</b><span><button type="button" id="cmRefresh" aria-label="Tải lại">⟳</button> <button type="button" id="cmX" aria-label="Đóng">✕</button></span></div>
+<div class="cm-panel" id="cmPanel" role="dialog" aria-label="Nhiều hơn thế" hidden>
+  <div class="cm-head"><b>Nhiều hơn thế</b><span><button type="button" id="cmRefresh" aria-label="Tải lại">⟳</button> <button type="button" id="cmX" aria-label="Đóng">✕</button></span></div>
   <p class="cm-note" id="cmNote"></p>
   <div class="cm-list" id="cmList"></div>
 </div>`);
@@ -4204,7 +4204,7 @@ window.App = (function () {
         const b = document.createElement("button");
         b.type = "button"; b.className = "cm-chip"; b.textContent = n;
         if (n === current) b.setAttribute("aria-current", "true");
-        b.addEventListener("click", () => { drawNameTree(n); setCap("Cây của " + n, n); closePanel(); });
+        b.addEventListener("click", () => { drawNameTree(n); setCap(n, n); closePanel(); });
         list.appendChild(b);
       }
     };
@@ -4244,7 +4244,7 @@ window.App = (function () {
     bubble.click(); /* mở khung tranh như cũ */
     allow = false;
     drawNameTree(name);
-    setCap("Cây của bạn", name);
+    setCap("For you", name);
     cmSave(name);
   });
   ask.addEventListener("click", (e) => { if (e.target === ask) closeAsk(); });
