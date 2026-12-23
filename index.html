@@ -180,10 +180,12 @@ body.locked .layer *{animation-play-state:paused!important}
 #elfBubble.show,#snowBubble.show{opacity:1;transform:none}
 #elfBubble::after,#snowBubble::after{content:"";position:absolute;left:var(--tail,50%);bottom:-10px;width:14px;height:14px;background:#fffdf6;border-right:3px solid #3b2616;border-bottom:3px solid #3b2616;border-bottom-right-radius:4px;transform:translateX(-50%) rotate(45deg)}
 /* bong bóng "Vẽ gì đó" trên xưởng vẽ + khung tranh */
-#wkBubble{position:fixed;z-index:26;left:0;top:0;display:none;margin:0;max-width:min(200px,60vw);box-sizing:border-box;padding:7px 15px;text-align:center;cursor:pointer;font:700 clamp(13px,1.45vw,16px)/1.3 "Noto Serif","Times New Roman",serif;color:#3b2616;background:#fffdf6;border:3px solid #3b2616;border-radius:18px;opacity:0;transform:translateY(10px) scale(.7);transition:opacity .4s ease,transform .45s cubic-bezier(.2,.9,.3,1.3);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#wkBubble{position:fixed;z-index:26;left:0;top:0;display:none;margin:0;max-width:min(200px,60vw);box-sizing:border-box;padding:7px 15px;text-align:center;pointer-events:none;font:700 clamp(13px,1.45vw,16px)/1.3 "Noto Serif","Times New Roman",serif;color:#3b2616;background:#fffdf6;border:3px solid #3b2616;border-radius:18px;opacity:0;transform:translateY(10px) scale(.7);transition:opacity .4s ease,transform .45s cubic-bezier(.2,.9,.3,1.3);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #wkBubble.show{opacity:1;transform:none;animation:wk-bob 2.2s ease-in-out .5s infinite alternate}
 #wkBubble::after{content:"";position:absolute;left:var(--tail,50%);bottom:-10px;width:14px;height:14px;background:#fffdf6;border-right:3px solid #3b2616;border-bottom:3px solid #3b2616;border-bottom-right-radius:4px;transform:translateX(-50%) rotate(45deg)}
-#wkBubble:focus-visible{outline:3px solid #ffd166;outline-offset:3px}
+#wkBtn{position:fixed;z-index:25;margin:0;padding:0;border:0;background:transparent;cursor:pointer;display:none;border-radius:10px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#wkBtn.on{display:block}
+#wkBtn:focus-visible{outline:3px solid #ffd166;outline-offset:3px}
 @keyframes wk-bob{0%{transform:translateY(0) scale(1)}100%{transform:translateY(-6px) scale(1.04)}}
 #artModal{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;padding:12px;box-sizing:border-box}
 #artModal.open{display:flex}
@@ -2795,7 +2797,8 @@ window.App = (function () {
     <button type="button" class="artClose" id="artClose" aria-label="Đóng tranh">✕</button>
   </div>
 </div>
-<button id="wkBubble" type="button" aria-label="Xem tranh chú lùn đang vẽ">Vẽ gì đó</button>
+<button id="wkBtn" type="button" aria-label="Xem tranh chú lùn đang vẽ"></button>
+<button id="wkBubble" type="button" tabindex="-1" aria-hidden="true">Vẽ gì đó</button>
 <div id="curtain" aria-hidden="true"><div class="cp cl"></div><div class="cp cr"></div><div class="cvalance"></div><div class="cwait">Chờ&nbsp;một&nbsp;chút</div></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -3230,13 +3233,16 @@ window.App = (function () {
 /* Bong bóng "Vẽ gì đó" phía trên xưởng vẽ (hiện sau khi bấm chú lùn) → bấm vào để xem khung tranh */
 (function () {
   const { $ } = App;
-  const bubble = $("wkBubble"), wk = $("workshop"), modal = $("artModal");
+  const bubble = $("wkBubble"), wk = $("workshop"), modal = $("artModal"), hit = $("wkBtn");
   let on = false, opened = false;
 
   function place() {
     if (!on) return;
     const r = wk.getBoundingClientRect();
-    if (!r.width || wk.style.display === "none") { bubble.style.display = "none"; bubble.classList.remove("show"); return; }
+    if (!r.width || wk.style.display === "none") { bubble.style.display = "none"; bubble.classList.remove("show"); hit.classList.remove("on"); return; }
+    /* vùng bấm phủ đúng ngôi nhà xưởng vẽ, không nằm ở bong bóng */
+    Object.assign(hit.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
+    hit.classList.add("on");
     bubble.style.display = "block";
     const cx = r.left + r.width * 0.36, bw = bubble.offsetWidth, bh = bubble.offsetHeight;
     const left = Math.max(8, Math.min(window.innerWidth - bw - 8, cx - bw / 2));
@@ -3261,8 +3267,9 @@ window.App = (function () {
     opened = false;
     modal.classList.remove("show");
     setTimeout(() => { if (!opened) modal.classList.remove("open"); }, 500);
-    bubble.focus({ preventScroll: true });
+    hit.focus({ preventScroll: true });
   }
+  hit.addEventListener("click", () => bubble.click()); /* bong bóng chỉ để nhìn; cú bấm vào xưởng đi qua bước hỏi tên rồi mở tranh */
   bubble.addEventListener("click", open);
   $("artClose").addEventListener("click", close);
   $("artBack").addEventListener("click", close);
@@ -3920,6 +3927,16 @@ window.App = (function () {
     if (roomL >= 200) { width = Math.min(width, roomL); left = r.left - gap - width; }
     else if (roomR >= 200) { width = Math.min(width, roomR); left = r.right + gap; }
     else { left = Math.max(8, Math.min(W - width - 8, r.left + r.width / 2 - width / 2)); bottom = Math.max(6, H - r.top + gap); maxH = H - bottom - 8; }
+    /* không che xưởng vẽ và bong bóng "Vẽ gì đó": nếu bảng đè lên thì dịch sang trái, hết chỗ thì thu hẹp bảng */
+    const wk = $("workshop"), wr = wk && wk.style.display !== "none" ? wk.getBoundingClientRect() : null;
+    if (wr && wr.width) {
+      const bb = $("wkBubble"), br = bb && bb.style.display === "block" ? bb.getBoundingClientRect() : null;
+      const zoneL = Math.min(wr.left, br ? br.left : wr.left) - 8;
+      if (left < wr.right && left + width > zoneL && zoneL > 150) {
+        if (zoneL - width >= 8) left = zoneL - width;
+        else { left = 8; width = Math.max(190, zoneL - 8); }
+      }
+    }
     left = Math.max(8, left);
     Object.assign(panel.style, { left: left + "px", top: "auto", bottom: bottom + "px", width: width + "px", maxHeight: Math.max(120, maxH) + "px" });
     Object.assign(toggle.style, { left: left + "px", top: "auto", bottom: bottom + "px" });
@@ -4088,8 +4105,9 @@ window.App = (function () {
 .cm-head button{font:inherit;color:#ffe9b8;background:none;border:1px solid #8c6239;border-radius:8px;min-width:32px;height:32px;cursor:pointer}
 .cm-head button:hover{background:#3b2818}
 .cm-note{margin:0 0 6px;font-size:13px;opacity:.85}
-.cm-list{display:flex;flex-wrap:wrap;gap:8px;overflow:auto;padding:4px 2px;-webkit-overflow-scrolling:touch}
-.cm-chip{font:400 17px/1.1 "Sedgwick Ave","Permanent Marker","Comic Sans MS",cursive;color:#fff3b0;background:#3a2819;border:1px solid #8c6239;border-radius:999px;padding:6px 13px;cursor:pointer}
+.cm-list{display:flex;flex-direction:column;gap:6px;flex:1 1 auto;min-height:0;max-height:min(56vh,300px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;scroll-snap-type:y proximity;padding:2px 6px 2px 2px;scrollbar-width:thin;scrollbar-color:#d4a359 #3a2819}
+.cm-chip{display:block;flex:0 0 auto;width:100%;box-sizing:border-box;scroll-snap-align:start;text-align:left;font:400 clamp(17px,2.4vw,20px)/1.2 "Sedgwick Ave","Permanent Marker","Comic Sans MS",cursive;letter-spacing:.04em;color:#fff3b0;background:#3a2819;border:1px solid #8c6239;border-radius:10px;padding:9px 14px;cursor:pointer;touch-action:pan-y}
+.cm-chip::before{content:"🎄 ";font-family:system-ui,sans-serif;letter-spacing:0}
 .cm-chip:hover,.cm-chip:focus-visible{background:#4a3320;outline:2px solid #ffd166;outline-offset:1px}
 .cm-chip[aria-current="true"]{background:#d4a359;color:#2b1d14}
 @media (prefers-reduced-motion:reduce){.nm-ch,.nm-star,.nm-halo,.nm-rays,.nm-fade,.nm-sparkle{animation:none}}`;
@@ -4163,7 +4181,7 @@ window.App = (function () {
     const closePanel = () => { panel.hidden = true; };
     const render = (names) => {
       list.textContent = "";
-      note.textContent = names.length ? "Bấm một tên để xem cây của bạn ấy." : "Chưa có ai cả. Bạn là người đầu tiên!";
+      note.textContent = names.length ? "Vuốt lên xuống rồi bấm một tên để xem cây." : "Chưa có ai cả. Bạn là người đầu tiên!";
       for (const n of names) {
         const b = document.createElement("button");
         b.type = "button"; b.className = "cm-chip"; b.textContent = n;
@@ -4188,7 +4206,7 @@ window.App = (function () {
  
   /* chặn cú bấm "Vẽ gì đó" để hỏi tên trước */
   document.addEventListener("click", (e) => {
-    if (allow || !e.target.closest("#wkBubble")) return;
+    if (allow || !e.target.closest("#wkBubble, #wkBtn")) return;
     e.stopPropagation();
     err.textContent = "";
     ask.classList.add("show");
