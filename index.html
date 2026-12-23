@@ -2472,7 +2472,25 @@ window.App = (function () {
       /* xưởng vẽ nhỏ của chú lùn: bên phải nhà chuồng, đứng trên đồi tuyết phía sau con tuần lộc */
       /* to hơn: chiếm hết khoảng trống giữa nhà chuồng và cây, đáy nằm ngay trên đồi tuyết phía sau, vừa chạm đầu con tuần lộc */
       const xl = x0 + 432 * bs, xr = treeLeft;
-      const ws = Math.min((xr - xl) / 548, (H * 0.155) / 450), wx = (xl + xr) / 2, wy = y - 360 * rs + 34 * bs;
+      const ws = Math.min((xr - xl) / 548, (H * 0.155) / 450), half = 270 * ws, wy0 = y - 360 * rs + 34 * bs;
+      let wx = (xl + xr) / 2, wy = wy0;
+      /* đáy xưởng luôn nằm trên mặt đồi tuyết đầu tiên (đồi 1) ở mọi cỡ màn hình, không bị lơ lửng trên nền trời khi màn hình thấp */
+      const ground = (cx0) => {
+        let surface = -1e9;
+        for (let hx = cx0 - half; hx <= cx0 + half; hx += 6) surface = Math.max(surface, H * 0.78 + Math.sin(hx / 110) * H * 0.06);
+        return surface + 3;
+      };
+      wy = Math.max(wy0, ground(wx));
+      /* màn hình thấp: xưởng phải hạ xuống cho chạm đồi thì hạ con tuần lộc xuống theo (thu nhỏ nếu cần), để gạc không che cửa sổ chú lùn họa sĩ */
+      const dr = deerEl.getBoundingClientRect();
+      if (wy > wy0 + 1 && dr.width && wx - half < dr.right && wx + half > dr.left) {
+        const T = wy - 8, kTop = (y - dr.top) / rs, kBot = (dr.bottom - y) / rs;
+        if (dr.top < T) {
+          const rs2 = Math.max(rs * 0.6, Math.min(rs, (H - 3 - T) / (kTop + kBot)));
+          const y2 = rs2 >= rs ? T + kTop * rs : H - 3 - kBot * rs2;
+          deerEl.setAttribute("transform", `translate(${x - 184 * rs2},${y2}) scale(${rs2}) translate(0,-435)`);
+        }
+      }
       wk.style.display = "";
       wk.setAttribute("transform", `translate(${wx},${wy}) scale(${ws}) translate(-390,-500)`);
     }
